@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CRAFT · Roshan Joy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="CRAFT: a free, open-source Flutter starter template. Pick your modules, generate only what you chose, and verify the setup. 268 tests covering 100% of Claude-written code. By Roshan Joy.">
+<script>try{var t=localStorage.getItem('rj-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>
+/* The visitor's site colour from the home page palette (same list as index.html). */
+window.RJ_ACCENTS=[
+  ['Purple','#673DE6','#471EA7','#9D99FF'],['Indigo','#471EA7','#331C74','#B6B2FF'],
+  ['Blue','#218CFA','#0052B4','#5AB4FF'],['Green','#009E5B','#007A49','#3CCB7F'],
+  ['Magenta','#E536DB','#A81FA1','#F07AEA'],['Orange','#E5461A','#B8360F','#F2703F']];
+(function(){var i=0;try{var n=localStorage.getItem('rj-accent-name');RJ_ACCENTS.forEach(function(a,j){if(a[0]===n)i=j})}catch(e){}
+  var a=RJ_ACCENTS[i],r=document.documentElement;r.style.setProperty('--accent',a[1]);r.style.setProperty('--accent-deep',a[2]);r.style.setProperty('--accent-light',a[3]);})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=Josefin+Sans:wght@600;700&family=Nova+Square&display=swap">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/project.css">
+<style>
+/* CRAFT is not an app with its own look, so this page wears the portfolio's: the home page's tokens, Archivo and Instrument Sans,
+   the visitor's accent colour, light and dark. No screenshots (the developer's call): text, numbers and links carry it. */
+:root{
+  --bg:#F2F2EF; --surface:#FFFFFF; --fg:#111110; --text-2:#55544E; --muted:#A3A29C; --line:#E1E0DB;
+  --accent:#673DE6; --accent-deep:#471EA7; --accent-light:#9D99FF; --on-accent:#FFFFFF; --accent-ink:var(--accent); --accent-text:var(--accent);
+  --panel:#111110; --panel-fg:#F2F1EC; --panel-muted:#6E6D68; --panel-cell:#1C1C1A; --panel-line:#2E2E2B; --panel-text:#B0AFA8; --accent-on-panel:var(--accent-light);
+  --bezel:#111110; --shadow:rgba(20,10,0,.45); --menu-bg:#0E0E0D; --menu-fg:#F2F1EC; --vis:#E9E8E3;
+  --mg:#CF5A30; --ll:#0A8C9C; --jt:#A400DB;
+  --font-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display-weight:800; --display-tracking:-.035em; --title-weight:800; --title-tracking:-.04em;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E0E0D; --surface:#191917; --fg:#F2F1EC; --text-2:#B0AFA8; --muted:#5F5E59; --line:#2A2A27;
+  --accent-ink:var(--accent-light); --accent-text:var(--accent-light); --panel:#1C1C1A; --panel-cell:#252523; --panel-line:#34342F;
+  --bezel:#2B2B28; --shadow:rgba(0,0,0,.8); --vis:#151514; --mg:#F08A5D; --ll:#12C8DE; --jt:#C94BFF; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E0E0D; --surface:#191917; --fg:#F2F1EC; --text-2:#B0AFA8; --muted:#5F5E59; --line:#2A2A27;
+  --accent-ink:var(--accent-light); --accent-text:var(--accent-light); --panel:#1C1C1A; --panel-cell:#252523; --panel-line:#34342F;
+  --bezel:#2B2B28; --shadow:rgba(0,0,0,.8); --vis:#151514; --mg:#F08A5D; --ll:#12C8DE; --jt:#C94BFF; color-scheme:dark;
+}
+h1,h2,.p-title,.h2,.feat h3{font-stretch:112%}
+code{font:500 .88em/1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;background:var(--vis);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+.spell{display:block;margin-top:clamp(14px,1.8vw,22px);font:600 12px/1.6 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+.facts dd a{text-underline-offset:4px}
+
+/* features: four text cards, two by two, no pictures */
+.feats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.feats .feat{grid-template-columns:1fr}
+.feats .feat-text{justify-content:flex-start}
+.feat h3{font-size:clamp(26px,2.8vw,38px)}
+@media (max-width:820px){.feats{grid-template-columns:1fr}}
+
+/* coverage: rows like the facts list */
+.counts{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line)}
+.counts div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr) 12em;gap:24px;padding-block:26px;border-bottom:1px solid var(--line);align-items:baseline}
+.counts h3{font-size:clamp(20px,2vw,26px);font-stretch:112%;text-transform:uppercase;line-height:1.05}
+.counts p{color:var(--text-2);font-size:16px}
+.counts b{font:600 12px/1.4 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-ink);text-align:right}
+@media (max-width:760px){.counts div{grid-template-columns:1fr;gap:8px}.counts b{text-align:left}}
+
+/* where it came from: one card per app, in the app's colour */
+.origin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(40px,5vw,72px)}
+.origin a{display:grid;gap:14px;align-content:start;padding:clamp(24px,3vw,36px);text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:22px;transition:transform .3s,border-color .3s}
+.origin a:hover{transform:translateY(-4px);border-color:var(--app)}
+.origin small{font:600 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
+.origin h3{font-size:clamp(26px,2.6vw,36px);font-stretch:112%;text-transform:uppercase;color:var(--app);line-height:.95}
+.origin p{color:var(--text-2);font-size:15.5px}
+.origin span{font:600 12px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+@media (max-width:820px){.origin{grid-template-columns:1fr}}
+
+/* call to action in the accent colour */
+.cta .h2{max-width:16ch}
+.cta code{display:block;font-size:13.5px;line-height:1.6;color:#fff;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:14px 16px;overflow-wrap:anywhere}
+.cta .store:not(.ghost){color:var(--accent)}
+.byline{font-size:14px}
+.byline a{color:inherit}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Roshan Joy</a>
+    <nav aria-label="Site"><a href="index.html#about">About</a><a href="index.html#work">Work</a><a href="index.html#contact">Contact</a></nav>
+    <div class="head-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button class="icon-btn" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="wrap">
+    <div class="menu-top"><span class="brand">Roshan Joy</span><button class="icon-btn" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="morning-grids.html">Morning Grids</a></li>
+      <li><a href="linked-lights.html">Linked Lights</a></li>
+      <li><a href="just-tap.html">Just Tap</a></li>
+      <li><a href="craft.html" aria-current="page">CRAFT</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ol>
+    <div class="menu-side">
+      <div><small>Email</small>roshanjoyp@gmail.com</div>
+      <div><small>Based in</small>Kunnamkulam, Kerala, India (IST)</div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="wrap p-hero">
+    <span class="eyebrow">Roshan Joy · Open source</span>
+    <h1 class="p-title" data-words>CRAFT</h1>
+    <span class="spell">Clean · Riverpod · Architecture · Flutter · Template</span>
+    <div class="p-sub">
+      <div style="display:grid;gap:18px"><p class="lede">The Flutter template my apps are built on. Pick your modules and generate a codebase that holds only what you chose.</p><span class="status">Free and open source · MIT</span></div>
+      <span class="scroll-note"><b>©2026</b> [Scroll to explore]</span>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:clamp(48px,6vw,96px)">
+    <span class="chip">Overview</span>
+    <h2 class="h2" style="margin-top:22px" data-words>Verified first, <span class="muted">listed second</span></h2>
+    <div class="over">
+      <div class="body-copy" data-reveal>
+        <p>Most Flutter templates are a long feature list over an empty test folder. CRAFT goes the other way. Every module sits behind one switch with a stub in its place, so a new project compiles and runs offline before you open a single console.</p>
+        <p>It holds the architecture, services and rules I worked out across three apps of my own. Claude wrote the code to those rules and I reviewed it. In December 2026 I made it free and open source as a GitHub template.</p>
+      </div>
+      <dl class="facts" data-reveal style="--d:120ms">
+        <div><dt>Role</dt><dd>Architecture, tooling, tests and docs</dd></div>
+        <div><dt>Stack</dt><dd>Flutter, Riverpod 3 with code generation, go_router, Freezed</dd></div>
+        <div><dt>Modules</dt><dd>Firebase, RevenueCat paywall, FCM push, onboarding</dd></div>
+        <div><dt>Licence</dt><dd>MIT</dd></div>
+        <div><dt>Status</dt><dd><a href="https://github.com/roshanjoyp/craft_flutter_template" target="_blank" rel="noopener">Public template on GitHub ↗</a></dd></div>
+      </dl>
+    </div>
+    <div class="p-stats">
+      <div><b><span data-count="268">268</span></b><span>tests</span></div>
+      <div><b><span data-count="100">100</span><i>%</i></b><span>of Claude-written lines covered</span></div>
+      <div><b><span data-count="12">12</span></b><span>module combinations compile-checked</span></div>
+      <div><b><span data-count="1">1</span></b><span>command to set up an app</span></div>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    <span class="chip">What it does</span>
+    <h2 class="h2" style="margin-top:22px" data-words>Generate it, <span class="muted">then prove the setup</span></h2>
+    <div class="feats">
+      <article class="feat" data-reveal>
+        <div class="feat-text"><span class="num">01 · Setup page</span><h3>Only what you choose</h3>
+          <p>A local page names the app, sets its package id and lets you pick modules. A live preview shows the files, dependencies and setup steps you will get. Nothing leaves your computer.</p>
+          <ul class="ticks"><li>Unused modules are removed with their files, packages and docs</li><li><span>The new project is renamed and passes <code>flutter analyze</code> before you see it</span></li><li>The same generator runs from the terminal for scripts and AI agents</li></ul></div>
+      </article>
+      <article class="feat" data-reveal>
+        <div class="feat-text"><span class="num">02 · Four modules</span><h3>Runs before any setup</h3>
+          <p>Firebase, a RevenueCat paywall, FCM push and onboarding each ship off, with stub implementations in place. Flip the switch once the console work is done.</p>
+          <ul class="ticks"><li>Sign-in with email, Google, Apple and guest, errors mapped into typed results</li><li>A complete Firestore profile feature as the worked example</li><li>All 12 valid module combinations are generated and compiled by a verify matrix</li></ul></div>
+      </article>
+      <article class="feat" data-reveal>
+        <div class="feat-text"><span class="num">03 · Doctor</span><h3>Setup you can verify</h3>
+          <p>Every setup step is tagged. Doctor steps are checked by <code>dart run tool/doctor.dart</code>. Guided steps are console work with written instructions. An in-app Setup Status screen runs the live checks on a device.</p>
+          <ul class="ticks"><li>Config files, bundle ids and stale generated code caught before a build</li><li>Firebase start-up, a sign-in round trip and the push token checked in the app</li><li>A production-readiness checklist kept in git</li></ul></div>
+      </article>
+      <article class="feat" data-reveal>
+        <div class="feat-text"><span class="num">04 · The app</span><h3>A working start, in both themes</h3>
+          <p>The generated app opens on a hub that reaches every example: profile, paywall, onboarding, a service test panel and the setup status. The themed widget set is pinned by golden tests.</p>
+          <ul class="ticks"><li>Material 3 dark and light themes from one set of design tokens</li><li>Dev, staging and prod flavours install side by side</li><li>Localised from the start, in English and Spanish</li></ul></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <span class="chip">Under the hood</span>
+      <h2 class="h2" style="margin-top:22px" data-words>One way, <span class="muted">used everywhere</span></h2>
+      <div class="cells">
+        <div class="cell" data-reveal><span class="k">lib/features/*</span><h3>Clean architecture</h3><p>Presentation, domain and data in every feature, with no logic in widgets. One feature is traced layer by layer in the guide.</p></div>
+        <div class="cell" data-reveal style="--d:80ms"><span class="k">@riverpod</span><h3>Riverpod and go_router</h3><p>Code-generated providers and typed routes, with a start-up redirect that sends first runs to onboarding.</p></div>
+        <div class="cell" data-reveal style="--d:160ms"><span class="k">Result&lt;T&gt;</span><h3>Errors as values</h3><p>Every repository returns a result. Each layer decides to retry, explain or fall back, instead of crashing three layers up.</p></div>
+        <div class="cell" data-reveal><span class="k">core/services</span><h3>Service layer</h3><p>Logging, analytics, crash reporting, storage, permissions, connectivity and HTTP, each an interface with a stub and a real version.</p></div>
+        <div class="cell" data-reveal style="--d:80ms"><span class="k">guide/</span><h3>Written for the next person</h3><p>Walkthroughs of the codebase, and setup guides only for the modules you kept.</p></div>
+        <div class="cell" data-reveal style="--d:160ms"><span class="k">.github/workflows</span><h3>Checked in CI</h3><p>Analyze, format, tests, stale code generation, Android and iOS builds, and the module matrix.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <span class="chip">Coverage</span>
+    <h2 class="h2" style="margin-top:22px" data-words>What 100% <span class="muted">counts</span></h2>
+    <p class="lede" style="margin-top:28px" data-reveal>The tests run 1,690 of 1,690 lines of Claude-written code. A coverage number is only honest if you can see what it leaves out.</p>
+    <div class="counts">
+      <div data-reveal><h3>Generated code</h3><p>Files written by build_runner for Riverpod, Freezed and JSON. Nobody edits them, and the packages that generate them test them.</p><b>345 lines out</b></div>
+      <div data-reveal><h3>Needs a live project</h3><p>Default Firebase instances, RevenueCat's store set-up and push registration. They only run on a device with a real project, so the tests pass in fakes and the Setup Status screen checks the real thing.</p><b>Marked, with reasons</b></div>
+      <div data-reveal><h3>Web-only or unreachable</h3><p>Browser sign-in popups and constructors that are never called by design. Each sits between <code>coverage:ignore</code> comments with its reason beside it.</p><b>47 lines, under 3%</b></div>
+      <div data-reveal><h3>What it doesn't prove</h3><p>Every line ran under a test. That is not the same as every behaviour being right, which is why the doctor and the device checks exist.</p><b>Said plainly</b></div>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    <span class="chip">Where it came from</span>
+    <h2 class="h2" style="margin-top:22px" data-words>Three apps, <span class="muted">one foundation</span></h2>
+    <div class="origin" data-reveal>
+      <a href="just-tap.html" style="--app:var(--jt)"><small>Started in</small><h3>Just Tap</h3><p>The architecture, services and project rules were first worked out while building a tapping game with live leaderboards.</p><span>View project →</span></a>
+      <a href="linked-lights.html" style="--app:var(--ll)"><small>Refined in</small><h3>Linked Lights</h3><p>The first app built from the template. Building it refined the template.</p><span>View project →</span></a>
+      <a href="morning-grids.html" style="--app:var(--mg)"><small>Tested in</small><h3>Morning Grids</h3><p>Ten daily logic puzzles, built from the template to test it on another complete app.</p><span>View project →</span></a>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    <div class="cta">
+      <h2 class="h2" data-words>Skip the first three weeks</h2>
+      <p>Clone it, pick your modules, run the doctor, and start on the features.</p>
+      <code>git clone https://github.com/roshanjoyp/craft_flutter_template.git craft &amp;&amp; cd craft &amp;&amp; dart run tool/setup_ui.dart</code>
+      <div class="cta-row">
+        <a class="store" href="https://github.com/roshanjoyp/craft_flutter_template" target="_blank" rel="noopener"><span><small>Use this template on</small>GitHub ↗</span></a>
+        <a class="store ghost" href="https://roshanjoyp.github.io/craft_flutter_template/" target="_blank" rel="noopener"><span><small>Read the</small>Landing page ↗</span></a>
+      </div>
+      <p class="byline">Built by Roshan Joy. Claude wrote the code to my rules, and I reviewed it.</p>
+    </div>
+    <a class="next" href="morning-grids.html"><small>Back to the first project</small><strong>Morning Grids <i aria-hidden="true">→</i></strong></a>
+  </section>
+</main>
+
+<footer class="foot" style="padding-top:clamp(48px,6vw,80px)">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><p class="body-copy" style="max-width:34ch">Apps built with care and a lot of tests, <b style="color:var(--fg)">from the first idea to the store listing</b>, and kept running after.</p><p style="margin-top:20px;font-weight:600">roshanjoyp@gmail.com</p></div>
+      <div><h4>Work</h4><ul><li><a href="morning-grids.html">Morning Grids</a></li><li><a href="linked-lights.html">Linked Lights</a></li><li><a href="just-tap.html">Just Tap</a></li><li><a href="craft.html">CRAFT</a></li><li><a href="index.html#earlier">Earlier work</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul><li><a href="https://github.com/roshanjoyp" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="https://www.toptal.com/developers/resume/roshan-joy" target="_blank" rel="noopener">Toptal ↗</a></li><li><a href="index.html">Home</a></li></ul></div>
+    </div>
+    <div class="wordmark" aria-hidden="true" data-reveal>Roshan Joy</div>
+  </div>
+  <div class="foot-bar"><div class="wrap"><span>© 2026 Roshan Joy</span><span>Kunnamkulam, Kerala, India</span></div></div>
+</footer>
+
+<script src="assets/motion.js"></script>
+</body>
+</html>

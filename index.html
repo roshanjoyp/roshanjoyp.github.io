@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roshan Joy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Roshan Joy designs and builds mobile apps with AI, takes them through store review, and keeps them running. Morning Grids, Linked Lights, Just Tap, and CRAFT, his open-source Flutter template.">
+<script>try{var t=localStorage.getItem('rj-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>
+/* Site colour, chosen by the visitor from the palette button in the header.
+   Six colours based on hostinger.com's palette, plus the original orange.
+   [name, accent, deep (ghost name, shading), light (small text on dark backgrounds)] */
+window.RJ_ACCENTS=[
+  ['Purple','#673DE6','#471EA7','#9D99FF'],['Indigo','#471EA7','#331C74','#B6B2FF'],
+  ['Blue','#218CFA','#0052B4','#5AB4FF'],['Green','#009E5B','#007A49','#3CCB7F'],
+  ['Magenta','#E536DB','#A81FA1','#F07AEA'],['Orange','#E5461A','#B8360F','#F2703F']];
+window.rjSetAccent=function(i){var a=RJ_ACCENTS[i]||RJ_ACCENTS[0],r=document.documentElement;
+  r.style.setProperty('--accent',a[1]);r.style.setProperty('--accent-deep',a[2]);r.style.setProperty('--accent-light',a[3]);r.dataset.accent=RJ_ACCENTS[i]?i:0;};
+(function(){var i=0;try{var n=localStorage.getItem('rj-accent-name');RJ_ACCENTS.forEach(function(a,j){if(a[0]===n)i=j})}catch(e){}rjSetAccent(i)})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Sans:wght@400;500;600&family=Josefin+Sans:wght@600;700&family=Nova+Square&display=swap">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+/* Layout: an accent-coloured hero (the visitor picks the colour) with a ghost name, then sticky work cards that stack,
+   two-tone uppercase headings revealed word by word, a dark process band, a giant wordmark. */
+:root{
+  --bg:#F2F2EF; --surface:#FFFFFF; --fg:#111110; --text-2:#55544E; --muted:#A3A29C; --line:#E1E0DB;
+  --accent:#673DE6; --accent-deep:#471EA7; --accent-light:#9D99FF; --on-accent:#FFFFFF; --accent-ink:var(--accent);
+  --panel:#111110; --panel-fg:#F2F1EC; --bezel:#111110; --shadow:rgba(20,10,0,.45);
+  --menu-bg:#0E0E0D; --menu-fg:#F2F1EC;
+  --mg:#CF5A30; --ll:#0A8C9C; --jt:#A400DB;
+  --font-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --font-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display-weight:800; --display-tracking:-.035em;
+  --head-bg:var(--accent); --head-fg:#FFFFFF;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0E0E0D; --surface:#191917; --fg:#F2F1EC; --text-2:#B0AFA8; --muted:#5F5E59; --line:#2A2A27;
+  --accent:#673DE6; --accent-deep:#471EA7; --accent-ink:var(--accent-light); --panel:#1C1C1A; --panel-fg:#F2F1EC; --bezel:#2B2B28; --shadow:rgba(0,0,0,.8);
+  --mg:#F08A5D; --ll:#12C8DE; --jt:#C94BFF; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0E0E0D; --surface:#191917; --fg:#F2F1EC; --text-2:#B0AFA8; --muted:#5F5E59; --line:#2A2A27;
+  --accent:#673DE6; --accent-deep:#471EA7; --accent-ink:var(--accent-light); --panel:#1C1C1A; --panel-fg:#F2F1EC; --bezel:#2B2B28; --shadow:rgba(0,0,0,.8);
+  --mg:#F08A5D; --ll:#12C8DE; --jt:#C94BFF; color-scheme:dark;
+}
+h1,h2{font-stretch:112%;text-transform:uppercase}
+.head nav{gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,currentColor 10%,transparent);font:600 12.5px/1 var(--font-display);font-stretch:110%;letter-spacing:.05em;text-transform:uppercase}
+.head nav a{opacity:1;padding:10px 16px;border-radius:999px;transition:background .25s,color .25s}
+.head nav a:hover{text-decoration:none;background:var(--head-fg,var(--fg));color:var(--head-bg,var(--bg))}
+.h2{font-size:clamp(40px,6.4vw,92px)}
+.head.scrolled{--head-bg:var(--bg);--head-fg:var(--fg);box-shadow:0 1px 0 var(--line)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--accent);color:#fff;min-height:clamp(600px,calc(92svh - 64px),860px);display:flex}
+.ghost{position:absolute;left:50%;top:-.02em;transform:translateX(-50%);font:900 25vw/.8 var(--font-display);font-stretch:125%;letter-spacing:-.05em;color:var(--accent-deep);opacity:.55;white-space:nowrap;user-select:none;animation:rise 1.2s .1s cubic-bezier(.2,.7,.2,1) backwards}
+.hero-in{position:relative;flex:1;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto 1fr auto;gap:24px;padding-block:clamp(40px,7vw,96px) clamp(28px,4vw,48px)}
+.hero-intro{grid-column:1;max-width:23ch;font:500 clamp(19px,1.75vw,25px)/1.28 var(--font-body);letter-spacing:-.015em;text-wrap:balance;z-index:2;animation:rise .9s 1s backwards}
+.hero-intro span{opacity:.68}
+.portrait{position:absolute;bottom:0;left:52%;transform:translateX(-50%);width:clamp(240px,34vw,470px);aspect-ratio:4/5;margin:0;animation:portrait 1.3s .55s cubic-bezier(.2,.7,.2,1) backwards}
+.portrait svg{width:100%;height:100%}
+@keyframes portrait{from{opacity:0;transform:translate(-50%,40px);filter:blur(16px)}}
+.apps{grid-column:2;grid-row:1/3;justify-self:end;align-self:start;position:relative;width:clamp(230px,24vw,340px);aspect-ratio:1;z-index:2;--mx:0;--my:0}
+.app{position:absolute;left:var(--x);top:var(--y);width:var(--s);display:block;text-decoration:none;color:#fff;
+  transform:translate(calc(var(--mx) * var(--d) * 26px + var(--hx,0px)),calc(var(--my) * var(--d) * 26px + var(--hy,0px))) rotate(var(--r)) scale(var(--k,1));
+  transition:transform .5s cubic-bezier(.2,.7,.2,1);animation:pop .8s calc(.9s + var(--i) * 90ms) cubic-bezier(.2,.8,.2,1.2) backwards}
+.app .bob{display:block;animation:bob var(--t,6s) ease-in-out calc(var(--i) * -1.3s) infinite alternate}
+.app img{width:100%;aspect-ratio:1;border-radius:23%;box-shadow:0 22px 34px -18px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.app b{position:absolute;left:50%;top:calc(100% + 8px);transform:translate(-50%,-4px);white-space:nowrap;font:600 11px/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;background:#111110;color:#F2F1EC;padding:6px 8px;border-radius:5px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none}
+.app:hover,.app:focus-visible{--k:1.1;z-index:3}
+.app:hover b,.app:focus-visible b{opacity:1;transform:translate(-50%,0)}
+@keyframes bob{from{transform:translateY(-6px) rotate(-1.5deg)}to{transform:translateY(7px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.app{transform:rotate(var(--r))}}
+.hero-name{grid-column:1;grid-row:3;align-self:end;z-index:2}
+.hero-name small{display:block;font:600 13px/1 var(--font-body);margin-bottom:10px}
+.hero h1{font-size:clamp(56px,10.5vw,150px);line-height:.84;letter-spacing:-.045em;animation:rise 1s .35s cubic-bezier(.2,.7,.2,1) backwards}
+.talk{grid-column:2;grid-row:3;align-self:end;justify-self:end;display:flex;align-items:center;gap:18px;padding:14px 14px 14px 22px;border-radius:999px;color:#fff;text-decoration:none;z-index:2;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 20px 40px -24px rgba(0,0,0,.5);transition:background .3s,transform .3s;animation:pop .8s 1.1s cubic-bezier(.2,.8,.2,1.2) backwards;margin-bottom:.4em}
+.talk-text{display:grid;gap:5px}
+.talk small{font:500 13px/1 var(--font-body);opacity:.78}
+.talk b{font:800 21px/1 var(--font-display);font-stretch:112%;letter-spacing:-.02em;text-transform:uppercase}
+.talk i{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--accent);font-style:normal;font-size:20px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.talk:hover{background:rgba(255,255,255,.2);transform:translateY(-2px)}
+.talk:hover i{transform:rotate(-45deg)}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(16px)}}
+@media (max-width:760px){
+  .hero{min-height:auto}
+  .hero-in{grid-template-columns:1fr;grid-template-rows:auto;padding-bottom:24px}
+  .portrait{position:relative;left:auto;transform:none;grid-row:3;justify-self:center;width:min(78%,320px);margin-bottom:-24px;animation-name:rise}
+  .apps{grid-column:1;grid-row:2;justify-self:stretch;width:100%;aspect-ratio:auto;height:96px;margin-top:4px}
+  .app{--s:62px!important;top:var(--my-y,14px)}
+  .app:nth-child(1){left:0;--my-y:6px}.app:nth-child(2){left:20%;--my-y:26px}.app:nth-child(3){left:40%;--my-y:2px}.app:nth-child(4){left:60%;--my-y:22px}.app:nth-child(5){left:calc(100% - 62px);--my-y:8px}
+  .app b{display:none}
+  .hero-name{grid-row:4}
+  .talk{grid-column:1;grid-row:5;justify-self:start}
+}
+
+/* tools: grouped by what they are for, in the order an app gets built */
+.tools{border-bottom:1px solid var(--line)}
+.tools .wrap{padding-block:clamp(36px,5vw,64px)}
+.tools-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.tools-head small{font:600 11px/1.3 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2)}
+.tools-head p{font-size:14px;color:var(--text-2);max-width:52ch}
+.stack-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(20px,2.4vw,36px)}
+.stack-grid h3{display:flex;gap:8px;align-items:baseline;font:600 11px/1.2 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.stack-grid h3 span{color:var(--accent-ink);font-variant-numeric:tabular-nums}
+.stack-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font:700 clamp(14px,1.15vw,16px)/1.2 var(--font-display);font-stretch:100%;letter-spacing:-.01em}
+.stack-grid li{color:var(--fg);transition:color .2s}
+.stack-grid .sub+.sub{margin-top:22px}
+.stack-grid h4{font:500 12px/1 var(--font-body);color:var(--muted);margin:0 0 10px}
+.stack-grid li small{display:block;font:400 12px/1.3 var(--font-body);letter-spacing:0;color:var(--text-2);opacity:.8;margin-top:2px}
+@media (max-width:1100px){.stack-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}}
+@media (max-width:560px){.stack-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(48px,6vw,80px);align-items:stretch}
+.icons{display:flex;gap:14px}
+.icons img{width:clamp(64px,7vw,92px);aspect-ratio:1;border-radius:22%;box-shadow:0 18px 30px -18px var(--shadow)}
+.icons img:nth-child(2){translate:0 18px}
+.about-copy{display:grid;gap:36px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;gap:8px;align-content:start}
+.stat b{font:800 clamp(38px,4.4vw,58px)/1 var(--font-display);font-stretch:112%;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat b sup{font-size:.45em;color:var(--accent-ink);vertical-align:.9em;margin-left:2px}
+.stat>span{font-size:14px;line-height:1.45;color:var(--text-2)}
+@media (max-width:760px){.about-grid{grid-template-columns:1fr}}
+
+/* work */
+/* sections with no top padding: land their label clear of the sticky header, level with About and Process */
+#work,#craft,#earlier{scroll-margin-top:160px}
+#contact{scroll-margin-top:88px}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(40px,5vw,72px)}
+.work-head p{max-width:36ch;color:var(--text-2);font-size:15px}
+.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:min(620px,calc(100svh - 120px))}
+.card-text{padding:clamp(24px,3.6vw,52px);display:flex;flex-direction:column;gap:22px}
+.card-meta{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--text-2)}
+.card-meta span:first-child{font-variant-numeric:tabular-nums;color:var(--fg);font-weight:600}
+.card h3{font-size:clamp(40px,5.2vw,76px);line-height:.92;color:var(--app);text-transform:uppercase;margin-top:auto}
+.c-mg h3{font-family:"Josefin Sans",sans-serif;font-weight:700;letter-spacing:-.01em}
+.c-ll h3{font-family:"Josefin Sans",sans-serif;font-weight:600;letter-spacing:.06em;font-size:clamp(34px,4.4vw,64px)}
+.c-jt h3{font-family:"Nova Square",sans-serif;font-weight:400;letter-spacing:0}
+.card-text>p{color:var(--text-2);max-width:46ch}
+.card .btn i{background:var(--app)}
+.card-vis{position:relative;background:var(--vis);display:flex;align-items:flex-end;justify-content:center;padding:clamp(32px,4vw,56px) clamp(16px,3vw,40px) 0;overflow:hidden}
+.c-mg{--vis:#F1ECE3}.c-ll{--vis:#DCE9EB}.c-jt{--vis:#EEE6F6}
+.shots{display:flex;align-items:flex-end;justify-content:center;width:100%;max-width:520px}
+.shots .phone{width:34%;flex:none;margin-bottom:-14%;transition:transform .6s cubic-bezier(.2,.7,.2,1);--bezel:#141414;--shadow:rgba(0,0,0,.55)}
+.shots .phone:nth-child(1){transform:translate(14%,4%) rotate(-5deg)}
+.shots .phone:nth-child(2){width:38%;z-index:2;margin-bottom:-8%}
+.shots .phone:nth-child(3){transform:translate(-14%,4%) rotate(5deg)}
+.card:hover .shots .phone:nth-child(1){transform:translate(4%,0) rotate(-7deg)}
+.card:hover .shots .phone:nth-child(3){transform:translate(-4%,0) rotate(7deg)}
+.c-ll .phone,.c-jt .phone{--bezel:#26292B}
+.on-dark{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-mg{--vis:#1A1917}:root:not([data-theme="light"]) .c-ll{--vis:#06171A}:root:not([data-theme="light"]) .c-jt{--vis:#0A0A0A}:root:not([data-theme="light"]) .c-ll .shots .phone:not(:nth-child(2)) img{filter:brightness(.72)}:root:not([data-theme="light"]) .on-light{display:none}:root:not([data-theme="light"]) .on-dark{display:block}}
+:root[data-theme="dark"] .c-mg{--vis:#1A1917}:root[data-theme="dark"] .c-ll{--vis:#06171A}:root[data-theme="dark"] .c-jt{--vis:#0A0A0A}:root[data-theme="dark"] .c-ll .shots .phone:not(:nth-child(2)) img{filter:brightness(.72)}:root[data-theme="dark"] .on-light{display:none}:root[data-theme="dark"] .on-dark{display:block}
+@media (max-width:860px){.card{grid-template-columns:1fr;min-height:0}.card-vis{min-height:340px}.stack-card{position:relative;top:auto;transform:none;filter:none}}
+
+/* open source: CRAFT, a work card in the portfolio's own style; text and numbers instead of screenshots */
+.c-craft{min-height:0}
+.c-craft h3{font-stretch:112%;letter-spacing:-.04em}
+.card-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.plain i{background:var(--fg);color:var(--bg)}
+.craft-side{border-left:1px solid var(--line);padding:clamp(24px,3.6vw,52px);display:flex;flex-direction:column;gap:clamp(24px,3vw,36px)}
+.craft-side h4{font:600 11px/1.3 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.craft-side .stat{background:var(--bg)}
+.craft-apps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.craft-apps a{display:flex;justify-content:space-between;align-items:baseline;gap:16px;text-decoration:none}
+.craft-apps b{font:800 clamp(20px,2vw,26px)/1.1 var(--font-display);font-stretch:112%;letter-spacing:-.03em;text-transform:uppercase;color:var(--app);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.craft-apps a:hover b{transform:translateX(6px)}
+.craft-apps span{font-size:13px;color:var(--text-2);text-align:right}
+@media (max-width:860px){.craft-side{border-left:0;border-top:1px solid var(--line)}}
+
+/* earlier */
+.older{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(40px,5vw,64px)}
+.old{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;align-content:start}
+.old-top{display:flex;align-items:center;gap:16px}
+.old-top img{width:56px;border-radius:14px}
+.old h3{font-size:clamp(28px,3vw,40px);text-transform:uppercase;font-stretch:112%}
+.old-top small{display:block;font-size:13px;color:var(--text-2);margin-top:4px}
+.old p{color:var(--text-2);font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:600}
+.links a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.links a:hover{color:var(--accent-ink);border-color:currentColor}
+@media (max-width:760px){.older{grid-template-columns:1fr}}
+
+/* process band */
+.band{background:var(--panel);color:var(--panel-fg)}
+.band .muted{color:#77766F}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(48px,6vw,80px);list-style:none;padding:0;counter-reset:s}
+.steps li{background:#232321;border-radius:10px;padding:26px 24px 28px;display:grid;gap:12px;align-content:start;counter-increment:s;min-height:240px}
+.steps li::before{content:"0" counter(s);font:600 12px/1 var(--font-body);color:var(--accent-light);letter-spacing:.1em}
+.steps h3{font-size:22px;text-transform:uppercase;font-stretch:108%;letter-spacing:-.02em;margin-top:auto}
+.steps p{font-size:15px;color:#B0AFA8}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}.steps li{min-height:0}}
+
+/* background */
+.rows{margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:11em minmax(0,1fr) minmax(0,1.4fr);gap:24px;padding-block:26px;border-bottom:1px solid var(--line);align-items:baseline}
+.row time{font:600 14px/1.4 var(--font-body);font-variant-numeric:tabular-nums;color:var(--text-2)}
+.row h3{font-size:clamp(20px,2vw,26px);text-transform:uppercase;font-stretch:108%;letter-spacing:-.02em;line-height:1.1}
+.row h3 small{display:block;font:500 14px/1.4 var(--font-body);letter-spacing:0;text-transform:none;color:var(--text-2);margin-top:6px}
+.row p{color:var(--text-2);font-size:15.5px}
+@media (max-width:760px){.row{grid-template-columns:1fr;gap:8px}}
+
+/* colour palette button and popover */
+.pal{position:relative}
+.pal-pop{position:absolute;right:0;top:calc(100% + 10px);background:#111110;color:#F2F1EC;border-radius:12px;padding:14px;display:grid;gap:12px;box-shadow:0 24px 50px -20px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility 0s .25s;z-index:5}
+.pal.open .pal-pop{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s}
+.pal-pop p{display:flex;justify-content:space-between;gap:16px;font:600 11px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase}
+.pal-pop p span{opacity:.6}
+.pal-pop output{letter-spacing:0;text-transform:none;font-weight:500;font-size:12px}
+.pal-sw{display:flex;gap:8px}
+.pal-sw button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;background:var(--c);box-shadow:inset 0 0 0 2px #111110;cursor:pointer;padding:0;transition:transform .2s}
+.pal-sw button:hover{transform:scale(1.1)}
+.pal-sw button[aria-pressed="true"]{border-color:#F2F1EC}
+
+/* about side column */
+.about-side{display:flex;flex-direction:column;gap:40px}
+.about-side .now{flex:1;display:flex;flex-direction:column}
+.now ul{flex:1;display:flex;flex-direction:column;justify-content:space-around}
+.now{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 20px 8px;overflow:hidden}
+.now-h{display:flex;align-items:center;gap:10px;font:600 11px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--text-2);margin-bottom:8px}
+.pulse{width:8px;height:8px;border-radius:50%;background:#22B573;box-shadow:0 0 0 0 rgba(34,181,115,.5);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(34,181,115,0)}100%{box-shadow:0 0 0 0 rgba(34,181,115,0)}}
+.now ul{list-style:none;margin:0;padding:0}
+.now li+li{border-top:1px solid var(--line)}
+.now a{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:12px;padding:12px 0;text-decoration:none;transition:padding .3s cubic-bezier(.2,.7,.2,1)}
+.now a:hover{padding-left:8px}
+.now b{font:700 16px/1.2 var(--font-display);font-stretch:105%}
+.now small{grid-row:2;font-size:13px;color:var(--text-2)}
+.now .st{grid-row:1/3;grid-column:2;align-self:center;font:600 11px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;font-style:normal;padding:6px 9px;border-radius:999px;color:#1A7F4F;background:rgba(34,181,115,.14)}
+.now .st.review{color:#9A6400;background:rgba(230,152,0,.16)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .now .st{color:#3CCB7F}:root:not([data-theme="light"]) .now .st.review{color:#FFBF1A}}
+:root[data-theme="dark"] .now .st{color:#3CCB7F}:root[data-theme="dark"] .now .st.review{color:#FFBF1A}
+
+/* pointer motion: spotlight, tilt, magnet (pointer devices only; see the script at the end) */
+@property --cx{syntax:'<percentage>';inherits:false;initial-value:10%}
+@property --cy{syntax:'<percentage>';inherits:false;initial-value:0%}
+[data-spot]{isolation:isolate}
+[data-spot]:not(.stack-card){position:relative}
+[data-spot]::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;transition:opacity .35s;
+  background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),var(--spot,color-mix(in srgb,var(--accent) 16%,transparent)),transparent 70%)}
+[data-spot]:hover::after{opacity:1}
+.steps li{--spot:color-mix(in srgb,var(--accent-light) 22%,transparent)}
+.card{--spot:color-mix(in srgb,var(--app) 12%,transparent)}
+[data-tilt]{transform:perspective(900px) rotateX(calc(var(--ry,0) * 1deg)) rotateY(calc(var(--rx,0) * 1deg));transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .3s;will-change:transform}
+[data-tilt]:hover{box-shadow:0 30px 50px -30px var(--shadow)}
+.icons img[data-tilt]{transform:perspective(500px) rotateX(calc(var(--ry,0) * 2deg)) rotateY(calc(var(--rx,0) * 2deg)) scale(var(--k,1))}
+.icons img[data-tilt]:hover{--k:1.08}
+[data-magnet]{translate:var(--mgx,0) var(--mgy,0);transition:translate .35s cubic-bezier(.2,.7,.2,1),filter .2s,transform .2s}
+.old-top img{transition:transform .5s cubic-bezier(.2,.8,.2,1.4)}
+.old:hover .old-top img{transform:rotate(-8deg) scale(1.08)}
+.row{position:relative;transition:padding .35s cubic-bezier(.2,.7,.2,1)}
+.row::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--accent-ink);transition:width .5s cubic-bezier(.2,.7,.2,1)}
+.row:hover{padding-left:14px}
+.row:hover::before{width:100%}
+.row:hover time{color:var(--accent-ink)}
+.stack-grid li{transition:color .2s,translate .25s}
+.stack-grid li:hover{color:var(--accent-ink);translate:4px 0}
+.wordmark span{display:inline-block;transition:font-weight .25s,translate .25s;font-weight:var(--wt,800);translate:0 var(--wy,0)}
+
+/* contact */
+.contact{position:relative;border-radius:22px;overflow:hidden;color:#fff;padding:clamp(22px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;
+  background:radial-gradient(70% 90% at var(--cx) var(--cy),var(--accent) 0,transparent 62%),radial-gradient(60% 80% at 100% 100%,color-mix(in srgb,var(--accent) 70%,#000) 0,transparent 65%),radial-gradient(45% 60% at 70% 10%,color-mix(in srgb,var(--accent-light) 45%,transparent) 0,transparent 70%),color-mix(in srgb,var(--accent-deep) 45%,#000);
+  background-size:150% 150%;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{background-position:100% 60%}}
+.contact .chip{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
+.contact .chip::before{background:#fff}
+.contact h2{font-size:clamp(44px,6.4vw,92px)}
+.contact-copy p{margin-top:24px;max-width:40ch;color:rgba(255,255,255,.86);font-size:clamp(16px,1.3vw,18px)}
+.reach{background:var(--surface);color:var(--fg);border-radius:16px;padding:clamp(18px,2.2vw,28px);display:grid;gap:20px;box-shadow:0 40px 70px -30px rgba(0,0,0,.65)}
+.reach-who{display:flex;align-items:center;gap:14px}
+.reach-who .av{flex:none;width:48px;height:48px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center;font:800 16px/1 var(--font-display);font-stretch:112%;letter-spacing:-.02em}
+.reach-who b{display:block;font-size:16px;line-height:1.2}
+.reach-who small{display:block;font-size:13px;color:var(--text-2);margin-top:3px}
+.reach-who #ist{margin-top:1px;color:var(--muted);font-variant-numeric:tabular-nums}
+.reach label{font-size:12px;color:var(--text-2);display:block;margin-bottom:6px}
+.mail{display:flex;gap:6px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 14px}
+.mail output{flex:1;min-width:0;font-weight:600;font-size:clamp(15px,1.3vw,17px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;user-select:all}
+.mail button{flex:none;display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:8px;cursor:pointer;transition:background .2s}
+.mail button:hover{background:var(--bg)}
+.mail button svg{width:18px;height:18px}
+.write{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#fff;text-decoration:none;font:600 13px/1 var(--font-body);letter-spacing:.08em;text-transform:uppercase;padding:16px;border-radius:10px;transition:filter .2s,transform .2s}
+.write:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.write i{font-style:normal;font-size:16px}
+.elsewhere{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.elsewhere a{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-size:14px;font-weight:600;transition:border-color .2s,color .2s}
+.elsewhere a:hover{border-color:var(--accent-ink);color:var(--accent-ink)}
+.elsewhere a span{color:var(--muted);font-weight:400}
+@media (max-width:860px){.contact{grid-template-columns:1fr}}
+@media (max-width:340px){.elsewhere{grid-template-columns:1fr}}
+@media (max-width:420px){.elsewhere a{padding:12px 10px}}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="#top">Roshan Joy</a>
+    <nav aria-label="Sections"><a href="#about">About</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+    <div class="head-tools">
+      <div class="pal" id="pal">
+        <button class="icon-btn" type="button" aria-expanded="false" aria-controls="pal-pop" aria-label="Choose the site colour" data-pal-open><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.2" r="1.2" fill="currentColor"/><circle cx="15" cy="7.6" r="1.2" fill="currentColor"/></svg></button>
+        <div class="pal-pop" id="pal-pop" role="group" aria-label="Site colour"><p><span>Colour</span><output id="pal-name"></output></p><div class="pal-sw" id="pal-sw"></div></div>
+      </div>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button class="icon-btn" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="wrap">
+    <div class="menu-top"><span class="brand">Roshan Joy</span><button class="icon-btn" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <ol>
+      <li><a href="#top" aria-current="page">Home</a></li>
+      <li><a href="morning-grids.html">Morning Grids</a></li>
+      <li><a href="linked-lights.html">Linked Lights</a></li>
+      <li><a href="just-tap.html">Just Tap</a></li>
+      <li><a href="craft.html">CRAFT</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+    <div class="menu-side">
+      <div><small>Email</small>roshanjoyp@gmail.com</div>
+      <div><small>Based in</small>Kunnamkulam, Kerala, India (IST)</div>
+      <div><small>Elsewhere</small><a href="https://github.com/roshanjoyp" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.toptal.com/developers/resume/roshan-joy" target="_blank" rel="noopener">Toptal</a></div>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="ghost" aria-hidden="true">ROSHAN</div>
+    <div class="wrap hero-in">
+      <p class="hero-intro">I design and build mobile apps with AI, <span>see them through store review, and keep them running after launch.</span></p>
+      <!-- Placeholder portrait. Replace the <svg> with:
+           <img src="img/roshan.png" alt="Roshan Joy"> (a cut-out on a transparent background works best) -->
+      <figure class="portrait" aria-hidden="true">
+        <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMax meet">
+          <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--accent-deep)" style="stop-color:color-mix(in srgb,var(--accent-deep) 80%,#000)" stop-opacity=".55"/><stop offset="1" stop-color="var(--accent-deep)" style="stop-color:color-mix(in srgb,var(--accent-deep) 80%,#000)" stop-opacity=".95"/></linearGradient></defs>
+          <circle cx="200" cy="170" r="92" fill="url(#pg)"/>
+          <path d="M28 500c0-118 77-200 172-200s172 82 172 200z" fill="url(#pg)"/>
+        </svg>
+      </figure>
+      <div class="apps" id="apps" aria-label="My apps">
+        <a class="app" href="morning-grids.html" style="--x:20%;--y:4%;--s:42%;--r:-7deg;--d:1;--t:6.5s;--i:0"><span class="bob"><img src="img/mg/icon.png" alt="Morning Grids"></span><b>Morning Grids</b></a>
+        <a class="app" href="linked-lights.html" style="--x:66%;--y:0%;--s:31%;--r:9deg;--d:.55;--t:7.5s;--i:1"><span class="bob"><img src="img/ll/icon.png" alt="Linked Lights"></span><b>Linked Lights</b></a>
+        <a class="app" href="just-tap.html" style="--x:60%;--y:42%;--s:37%;--r:-4deg;--d:.85;--t:5.8s;--i:2"><span class="bob"><img src="img/jt/icon.png" alt="Just Tap"></span><b>Just Tap</b></a>
+        <a class="app" href="#earlier" style="--x:2%;--y:54%;--s:28%;--r:11deg;--d:.45;--t:8s;--i:3"><span class="bob"><img src="img/older/tie.png" alt="TIE"></span><b>TIE</b></a>
+        <a class="app" href="#earlier" style="--x:32%;--y:70%;--s:26%;--r:-12deg;--d:.7;--t:6.9s;--i:4"><span class="bob"><img src="img/older/untracked.png" alt="Untracked"></span><b>Untracked</b></a>
+      </div>
+      <div class="hero-name"><small>©2026 · Kerala, India</small><h1>Roshan<br>Joy</h1></div>
+      <a class="talk" href="#contact"><span class="talk-text"><small>Have an app in mind?</small><b>Let's talk</b></span><i aria-hidden="true">→</i></a>
+    </div>
+  </section>
+
+  <section class="tools" aria-label="What I ship with">
+    <div class="wrap">
+      <div class="tools-head"><small>What I ship with</small><p>From the first screen to the store listing.</p></div>
+      <div class="stack-grid">
+        <div><h3><span>01</span>Frontend</h3><div class="sub"><h4>Mobile</h4><ul><li>Flutter</li><li>Dart</li><li>iOS</li><li>Android</li><li>Hive<small>on-device storage</small></li></ul></div><div class="sub"><h4>Web</h4><ul><li>HTML</li><li>JavaScript</li><li>Flutter web<small>admin panels</small></li></ul></div></div>
+        <div><h3><span>02</span>Backend</h3><div class="sub"><h4>Firebase</h4><ul><li>Auth<small>Google, Apple, guest</small></li><li>Firestore</li><li>Realtime Database<small>live presence</small></li><li>App Check</li><li>Hosting</li></ul></div><div class="sub"><h4>Server</h4><ul><li>Cloud Functions</li><li>Node.js</li></ul></div></div>
+        <div><h3><span>03</span>Growth</h3><div class="sub"><h4>Revenue</h4><ul><li>In-app purchases<small>verified on the server</small></li><li>AdMob</li></ul></div><div class="sub"><h4>Engagement</h4><ul><li>Push notifications</li><li>Analytics</li><li>Crashlytics</li></ul></div></div>
+        <div><h3><span>04</span>Release</h3><div class="sub"><h4>Testing</h4><ul><li>Unit and widget tests</li><li>Golden tests</li><li>Integration tests</li></ul></div><div class="sub"><h4>Stores</h4><ul><li>App Store Connect</li><li>Google Play Console</li></ul></div></div>
+        <div><h3><span>05</span>AI</h3><div class="sub"><h4>Building</h4><ul><li>Claude<small>writes most of the code</small></li><li>Gemini</li></ul></div><div class="sub"><h4>Music</h4><ul><li>Suno<small>for Just Tap</small></li></ul></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap">
+      <span class="chip">About</span>
+      <h2 class="h2" style="margin-top:22px" data-words>I take apps from an idea <span class="muted">to the store, and keep them running.</span></h2>
+      <div class="about-grid">
+        <div class="about-side">
+          <div class="icons" data-reveal>
+            <img src="img/mg/icon.png" alt="Morning Grids icon" data-tilt>
+            <img src="img/ll/icon.png" alt="Linked Lights icon" data-tilt>
+            <img src="img/jt/icon.png" alt="Just Tap icon" data-tilt>
+          </div>
+          <div class="now" data-reveal data-spot>
+            <p class="now-h"><span class="pulse" aria-hidden="true"></span>Right now</p>
+            <ul>
+              <li><a href="morning-grids.html"><b>Morning Grids</b><small>App Store and Google Play</small><i class="st review">In review</i></a></li>
+              <li><a href="linked-lights.html"><b>Linked Lights</b><small>App Store and Google Play</small><i class="st">Live</i></a></li>
+              <li><a href="just-tap.html"><b>Just Tap</b><small>Android and iOS</small><i class="st">Live</i></a></li>
+              <li><a href="craft.html"><b>CRAFT</b><small>Open source on GitHub</small><i class="st">Public</i></a></li>
+              <li><a href="#earlier"><b>TIE</b><small>On the web</small><i class="st">Live</i></a></li>
+              <li><a href="#earlier"><b>Untracked</b><small>On the web</small><i class="st">Live</i></a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="about-copy">
+          <div class="body-copy" data-reveal>
+            <p>I'm an AI-assisted developer based in Kerala, India. Claude writes most of the code. I decide what gets built, set the rules it builds by, and check that the result is right.</p>
+            <p>I've been a Toptal-vetted Flutter developer since 2021. Before that I spent three years as an engineer at Litmus7, building microservices and Flutter reference apps for eCommerce teams.</p>
+          </div>
+          <div class="stats">
+            <div class="stat" data-tilt data-spot><b><span data-count="8">8</span></b><span>years building software, five of them as an independent Flutter developer</span></div>
+            <div class="stat" data-tilt data-spot><b><span data-count="4">4</span></b><span>apps live, two in both app stores and two on the web, with a fifth in review</span></div>
+            <div class="stat" data-tilt data-spot><b><span data-count="7">7</span></b><span>weeks from a blank page to store submission for Morning Grids</span></div>
+            <div class="stat" data-tilt data-spot><b><span data-count="1">1</span></b><span>person behind each app: product, design, code, servers and store listings</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="work" style="padding-top:0">
+    <div class="wrap">
+      <div class="work-head">
+        <div><span class="chip">Selected work</span><h2 class="h2" style="margin-top:22px" data-words>Three apps <span class="muted">I designed, built and shipped with AI</span></h2></div>
+        <p>Each has its own page in the app's own colours and type, with screenshots and how it was built.</p>
+      </div>
+      <div class="stack">
+        <article data-spot class="card c-mg stack-card" style="--app:var(--mg)">
+          <div class="card-text">
+            <div class="card-meta"><span>2026</span><span>In review on the App Store and Google Play</span></div>
+            <h3>Morning Grids</h3>
+            <p>Ten daily logic puzzles in one app, with ranked matches, friend challenges, leaderboards and streaks. Every board is generated, then proved to have exactly one solution before anyone sees it.</p>
+            <div class="tags"><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">Live ranked matches</span><span class="tag">Puzzle generators</span><span class="tag">Learn mode</span></div>
+            <a data-magnet class="btn" href="morning-grids.html"><span>View project</span><i aria-hidden="true">→</i></a>
+          </div>
+          <div class="card-vis">
+            <div class="shots">
+              <div class="phone"><img class="on-light" src="img/mg/home-today-light.jpg" alt="Morning Grids home screen with today's ten puzzles" loading="lazy"><img class="on-dark" src="img/mg/home-today-dark.jpg" alt="" loading="lazy"></div>
+              <div class="phone"><img class="on-light" src="img/mg/patches-finished-light.jpg" alt="A finished Patches board" loading="lazy"><img class="on-dark" src="img/mg/patches-finished-dark.jpg" alt="" loading="lazy"></div>
+              <div class="phone"><img class="on-light" src="img/mg/ranked-live-light.jpg" alt="A live ranked match" loading="lazy"><img class="on-dark" src="img/mg/ranked-live-dark.jpg" alt="" loading="lazy"></div>
+            </div>
+          </div>
+        </article>
+        <article data-spot class="card c-ll stack-card" style="--app:var(--ll)">
+          <div class="card-text">
+            <div class="card-meta"><span>2026</span><span>Out now on the App Store and Google Play</span></div>
+            <h3>Linked Lights</h3>
+            <p>A calm lights-out puzzle. Every light is wired to others, so one tap flips several. A hundred hand-built levels, three stars for the shortest route, and no timers.</p>
+            <div class="tags"><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">Web admin panel</span><span class="tag">6 languages</span><span class="tag">Tested with players</span></div>
+            <a data-magnet class="btn" href="linked-lights.html"><span>View project</span><i aria-hidden="true">→</i></a>
+          </div>
+          <div class="card-vis">
+            <div class="shots">
+              <div class="phone"><img src="img/ll/02_connections.jpg" alt="A Linked Lights board showing which lights are linked" loading="lazy"></div>
+              <div class="phone"><img class="on-light" src="img/ll/01_board.jpg" alt="A Linked Lights board" loading="lazy"><img class="on-dark" src="img/ll/06_dark.jpg" alt="" loading="lazy"></div>
+              <div class="phone"><img src="img/ll/05_three_stars.jpg" alt="Level complete with three stars" loading="lazy"></div>
+            </div>
+          </div>
+        </article>
+        <article data-spot class="card c-jt stack-card" style="--app:var(--jt)">
+          <div class="card-text">
+            <div class="card-meta"><span>2026</span><span>Free on Android and iOS</span></div>
+            <h3>Just Tap</h3>
+            <p>A competitive tapping game. Every tap counts on live daily, weekly, monthly and all-time leaderboards, for you and for your country. Scores go through the server, so nobody can write to the board directly.</p>
+            <div class="tags"><span class="tag">Cloud Functions</span><span class="tag">App Check</span><span class="tag">Ranks and badges</span><span class="tag">AI-made art and music</span></div>
+            <a data-magnet class="btn" href="just-tap.html"><span>View project</span><i aria-hidden="true">→</i></a>
+          </div>
+          <div class="card-vis">
+            <div class="shots">
+              <div class="phone"><img src="img/jt/02a_global_leaderboard.jpg" alt="The global leaderboard" loading="lazy"></div>
+              <div class="phone"><img src="img/jt/01_taps.jpg" alt="The tap screen" loading="lazy"></div>
+              <div class="phone"><img src="img/jt/05_badges.jpg" alt="Badges earned" loading="lazy"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="craft" style="padding-top:0">
+    <div class="wrap">
+      <div class="work-head">
+        <div><span class="chip">Open source</span><h2 class="h2" style="margin-top:22px" data-words>One template <span class="muted">behind all three</span></h2></div>
+        <p>The foundation of these apps, now free for anyone. Every claim on it can be checked in the code.</p>
+      </div>
+      <article data-spot class="card c-craft" style="--app:var(--accent-ink)">
+        <div class="card-text">
+          <div class="card-meta"><span>2026</span><span>Free and open source · MIT</span></div>
+          <h3>CRAFT</h3>
+          <p>A Flutter starter template. Pick your modules on a local setup page and generate a codebase with only what you chose. Firebase, a paywall and push each ship switched off, so a new app runs before any setup.</p>
+          <div class="tags"><span class="tag">Riverpod</span><span class="tag">go_router</span><span class="tag">Firebase</span><span class="tag">RevenueCat</span><span class="tag">FCM push</span><span class="tag">Onboarding</span></div>
+          <div class="card-row"><a data-magnet class="btn" href="craft.html"><span>View project</span><i aria-hidden="true">→</i></a><a class="btn plain" href="https://github.com/roshanjoyp/craft_flutter_template" target="_blank" rel="noopener"><span>GitHub</span><i aria-hidden="true">↗</i></a></div>
+        </div>
+        <div class="craft-side">
+          <div class="stats"><div class="stat"><b>268</b><span>tests</span></div><div class="stat"><b>100<sup>%</sup></b><span>line coverage of the code Claude wrote</span></div><div class="stat"><b>12</b><span>module combinations checked</span></div><div class="stat"><b>4</b><span>modules to pick from</span></div></div>
+          <div><h4>Built from it</h4>
+            <ul class="craft-apps"><li><a href="just-tap.html" style="--app:var(--jt)"><b>Just Tap</b><span>where it started</span></a></li><li><a href="linked-lights.html" style="--app:var(--ll)"><b>Linked Lights</b><span>first app from it</span></a></li><li><a href="morning-grids.html" style="--app:var(--mg)"><b>Morning Grids</b><span>the newest</span></a></li></ul></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="earlier" style="padding-top:0">
+    <div class="wrap">
+      <span class="chip">Earlier work</span>
+      <h2 class="h2" style="margin-top:22px;font-size:clamp(34px,4.6vw,64px)" data-words>Before the <span class="muted">AI tools</span></h2>
+      <div class="older">
+        <article class="old" data-reveal data-tilt data-spot>
+          <div class="old-top"><img src="img/older/tie.png" alt="TIE icon"><div><h3>TIE</h3><small>Tagged Income Expense · web</small></div></div>
+          <p>A money tracker that uses tags instead of categories. Tap a tag to cycle it through include, require and exclude, and filter your spending the way you think about it. Works offline and syncs across devices.</p>
+          <div class="links"><a href="https://taggedincomeexpense.web.app/" target="_blank" rel="noopener">Website ↗</a></div>
+        </article>
+        <article class="old" data-reveal data-tilt data-spot style="--d:120ms">
+          <div class="old-top"><img src="img/older/untracked.png" alt="Untracked icon"><div><h3>Untracked</h3><small>Time tracker · web</small></div></div>
+          <p>A time tracker that plays like a music app. Start an activity the way you'd play a track, and give it as many tags as it needs, so one hour can count as work, writing and a client at once.</p>
+          <div class="links"><a href="https://taggedtimetracker.web.app/" target="_blank" rel="noopener">Website ↗</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="process">
+    <div class="wrap">
+      <span class="chip" style="background:#232321;border-color:#333;color:#B0AFA8">How I work</span>
+      <h2 class="h2" style="margin-top:22px" data-words>The whole line, <span class="muted">from an idea to an app people use</span></h2>
+      <ol class="steps">
+        <li data-spot data-reveal><h3>Decide what it is</h3><p>One sentence on what the product does and for whom, then research before code. Every decision is written down with its date and its reason.</p></li>
+        <li data-spot data-reveal style="--d:80ms"><h3>Set the rules</h3><p>Standing instructions the AI follows every session: architecture, naming, design tokens, what never to do. The rules let it work without me watching. <a href="craft.html">CRAFT</a>, my open-source template, shows them in practice.</p></li>
+        <li data-spot data-reveal style="--d:160ms"><h3>Build in small pieces</h3><p>Short feature branches. Claude writes the code and I review what comes back. I don't accept it until I understand it.</p></li>
+        <li data-spot data-reveal><h3>Prove it</h3><p>Tests for the rules, the flows and the screens, so a change can be checked without me next to it. What only a person can judge goes on a device checklist.</p></li>
+        <li data-spot data-reveal style="--d:80ms"><h3>Ship it</h3><p>Store listings, screenshots, privacy pages, consoles and review accounts. I count the release as part of the work.</p></li>
+        <li data-spot data-reveal style="--d:160ms"><h3>Keep it running</h3><p>Real players change the plan. I watch what confuses them, fix it, and keep every server change working for the builds already on phones.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <span class="chip">Background</span>
+      <h2 class="h2" style="margin-top:22px" data-words>Eight years <span class="muted">of building software</span></h2>
+      <div class="rows">
+        <div class="row" data-reveal><time>2021 – now</time><h3>Independent<small>Toptal-vetted Flutter developer</small></h3><p>Freelance Flutter work, then my own apps: Morning Grids, Linked Lights, Just Tap, TIE and Untracked, all on Flutter and Firebase. Since December 2026, CRAFT, the template behind them, is open source.</p></div>
+        <div class="row" data-reveal><time>2018 – 2021</time><h3>Litmus7 Systems<small>Associate Engineer</small></h3><p>Built a microservice template used as the reference for eCommerce projects, a Flutter eCommerce reference app, and a research study on hyper-personalisation.</p></div>
+        <div class="row" data-reveal><time>2014 – 2018</time><h3>Rajagiri School of Engineering<small>B.Tech, Computer Science</small></h3><p>Kochi, Kerala.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact" id="contact-panel">
+        <div class="contact-copy">
+          <span class="chip">Contact</span>
+          <h2 style="margin-top:22px" data-words>Have an app in mind?</h2>
+          <p>Tell me what it should do and who it's for. I'll tell you how I'd build it, how long it would take, and what I'd cut from the first version.</p>
+        </div>
+        <div class="reach" data-tilt data-spot>
+          <div class="reach-who"><span class="av" aria-hidden="true">RJ</span><div><b>Roshan Joy</b><small>App developer · Kerala, India</small><small id="ist">India time (IST)</small></div></div>
+          <div><label for="email-out">Email</label><div class="mail"><output id="email-out">roshanjoyp@gmail.com</output><button type="button" data-copy="roshanjoyp@gmail.com" aria-label="Copy email address" title="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div></div>
+          <a data-magnet class="write" href="mailto:roshanjoyp@gmail.com?subject=An%20app%20idea">Write to me <i aria-hidden="true">→</i></a>
+          <div class="elsewhere"><a href="https://github.com/roshanjoyp" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a href="https://www.toptal.com/developers/resume/roshan-joy" target="_blank" rel="noopener">Toptal <span aria-hidden="true">↗</span></a><a href="Roshan_Joy_Resume.pdf" target="_blank" rel="noopener">Resume <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><p class="body-copy" style="max-width:34ch">Apps built with care and a lot of tests, <b style="color:var(--fg)">from the first idea to the store listing</b>, and kept running after.</p><p style="margin-top:20px;font-weight:600">roshanjoyp@gmail.com</p></div>
+      <div><h4>Work</h4><ul><li><a href="morning-grids.html">Morning Grids</a></li><li><a href="linked-lights.html">Linked Lights</a></li><li><a href="just-tap.html">Just Tap</a></li><li><a href="craft.html">CRAFT</a></li><li><a href="#earlier">Earlier work</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul><li><a href="https://github.com/roshanjoyp" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="https://www.toptal.com/developers/resume/roshan-joy" target="_blank" rel="noopener">Toptal ↗</a></li><li><a href="Roshan_Joy_Resume.pdf" target="_blank" rel="noopener">Resume ↗</a></li></ul></div>
+    </div>
+    <div class="wordmark" aria-hidden="true" data-reveal data-wave>Roshan Joy</div>
+  </div>
+  <div class="foot-bar"><div class="wrap"><span>© 2026 Roshan Joy</span><span>Kunnamkulam, Kerala, India</span></div></div>
+</footer>
+
+<script>
+(function(){var pal=document.getElementById('pal'),btn=pal.querySelector('[data-pal-open]'),box=document.getElementById('pal-sw'),out=document.getElementById('pal-name');
+  function mark(i){box.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-pressed',j===i)});out.textContent=RJ_ACCENTS[i][0];}
+  function show(o){pal.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);}
+  RJ_ACCENTS.forEach(function(a,i){var b=document.createElement('button');b.type='button';b.style.setProperty('--c',a[1]);
+    b.title=a[0];b.setAttribute('aria-label',a[0]);
+    b.onclick=function(){rjSetAccent(i);mark(i);try{localStorage.setItem('rj-accent-name',a[0])}catch(e){}};box.appendChild(b);});
+  mark(+document.documentElement.dataset.accent||0);
+  btn.onclick=function(e){e.stopPropagation();show(!pal.classList.contains('open'));};
+  document.addEventListener('click',function(e){if(!pal.contains(e.target))show(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&pal.classList.contains('open')){show(false);btn.focus();}});})();
+</script>
+<script>
+(function(){var box=document.getElementById('apps'),hero=box.closest('.hero');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!matchMedia('(pointer: fine)').matches)return;
+  var raf=0,mx=0,my=0;
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();
+    mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1;
+    if(!raf)raf=requestAnimationFrame(function(){raf=0;box.style.setProperty('--mx',mx.toFixed(3));box.style.setProperty('--my',my.toFixed(3));});});
+  hero.addEventListener('pointerleave',function(){box.style.setProperty('--mx',0);box.style.setProperty('--my',0);});
+  box.querySelectorAll('.app').forEach(function(a){
+    a.addEventListener('pointermove',function(e){var r=a.getBoundingClientRect();
+      a.style.setProperty('--hx',((e.clientX-r.left)/r.width-.5)*14+'px');a.style.setProperty('--hy',((e.clientY-r.top)/r.height-.5)*14+'px');});
+    a.addEventListener('pointerleave',function(){a.style.removeProperty('--hx');a.style.removeProperty('--hy');});});})();
+</script>
+<script>
+(function(){var el=document.getElementById('ist');if(!el)return;
+  function tick(){try{el.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'}).format(new Date())+' local time (IST)';}catch(e){}}
+  tick();setInterval(tick,30000);})();
+</script>
+<script src="assets/motion.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

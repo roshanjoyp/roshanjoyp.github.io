@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Linked Lights · Roshan Joy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Linked Lights: a minimalist lights-out puzzle with 100 hand-built levels. Designed and built by Roshan Joy.">
+<script>try{var t=localStorage.getItem('rj-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Inter:wght@400;500;600&family=Archivo:wdth,wght@100..125,800&display=swap">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/project.css">
+<style>
+/* Linked Lights' own world: cool white boards, deep teal night, one cyan light, letter-spaced Josefin capitals. */
+:root{
+  --bg:#EEF3F4; --surface:#FFFFFF; --fg:#0E1B1E; --text-2:#4E6266; --muted:#9DB0B3; --line:#DAE4E6;
+  --accent:#12C8DE; --accent-text:#0A7C8A; --on-accent:#04181C; --accent-ink:#0A7C8A; --vis:#DCE9EB;
+  --panel:#06171A; --panel-fg:#E6F1F2; --panel-muted:#3E5A5E; --panel-cell:#0B2327; --panel-line:#143338; --panel-text:#7C9599; --accent-on-panel:#12C8DE;
+  --bezel:#0E1B1E; --shadow:rgba(4,40,46,.4); --menu-bg:#06171A; --menu-fg:#E6F1F2;
+  --t1:#F28C28; --t2:#8E2BB0; --t3:#F2CC0C; --t4:#3B5BDB; --t5:#2FB344; --t6:#E8173F; --t-off:#0E1B1E;
+  --font-display:"Josefin Sans",system-ui,sans-serif; --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display-weight:600; --display-tracking:.04em; --title-weight:600; --title-tracking:.07em;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#06171A; --surface:#0B2226; --fg:#E6F1F2; --text-2:#8FA7AA; --muted:#355258; --line:#15343A;
+  --accent-text:#6FE6F2; --accent-ink:#04181C; --on-accent:#04181C; --vis:#0E2A2F;
+  --panel:#020C0E; --panel-cell:#081C20; --panel-line:#123036; --bezel:#1F3A3F; --shadow:rgba(0,0,0,.8); --t-off:#E6F1F2; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#06171A; --surface:#0B2226; --fg:#E6F1F2; --text-2:#8FA7AA; --muted:#355258; --line:#15343A;
+  --accent-text:#6FE6F2; --accent-ink:#04181C; --on-accent:#04181C; --vis:#0E2A2F;
+  --panel:#020C0E; --panel-cell:#081C20; --panel-line:#123036; --bezel:#1F3A3F; --shadow:rgba(0,0,0,.8); --t-off:#E6F1F2; color-scheme:dark;
+}
+.p-title{font-size:clamp(44px,9vw,140px)}
+.h2{line-height:1.08}
+.feat h3{letter-spacing:.05em}
+.cta .store{background:var(--on-accent);color:var(--accent)}
+.cta .store.ghost{background:transparent;color:var(--on-accent);border-color:rgba(4,24,28,.45)}
+
+/* The six lights from the app (Material play_arrow_outlined: outer triangle with its hole, 0.5-unit outline), stacked down the right of the title, outlined, then switched on one after another: the game's whole goal. */
+.p-head{display:flex;align-items:center;gap:clamp(16px,3vw,48px)}
+.p-head .p-title{width:max-content;max-width:100%}
+.lights{display:flex;flex-direction:column;gap:clamp(4px,1vw,12px);flex:none}
+.lights svg{width:clamp(12px,2.4vw,34px);height:auto;overflow:visible}
+.lights path{fill:transparent;fill-rule:evenodd;stroke:var(--t-off);stroke-width:.5;stroke-linejoin:miter;animation:on .5s forwards;animation-delay:calc(.6s + var(--k) * .22s)}
+@keyframes on{to{fill:var(--c);stroke:var(--c)}}
+@media (prefers-reduced-motion:reduce){.lights path{fill:var(--c);stroke:var(--c)}}
+</style>
+</head>
+<body>
+
+<header class="head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Roshan Joy</a>
+    <nav aria-label="Site"><a href="index.html#about">About</a><a href="index.html#work">Work</a><a href="index.html#contact">Contact</a></nav>
+    <div class="head-tools">
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+      <button class="icon-btn" type="button" data-menu-open aria-controls="menu" aria-expanded="false" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <div class="wrap">
+    <div class="menu-top"><span class="brand">Roshan Joy</span><button class="icon-btn" type="button" data-menu-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+    <ol>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="morning-grids.html">Morning Grids</a></li>
+      <li><a href="linked-lights.html" aria-current="page">Linked Lights</a></li>
+      <li><a href="just-tap.html">Just Tap</a></li>
+      <li><a href="craft.html">CRAFT</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ol>
+    <div class="menu-side">
+      <div><small>Email</small>roshanjoyp@gmail.com</div>
+      <div><small>Based in</small>Kunnamkulam, Kerala, India (IST)</div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="wrap p-hero">
+    <span class="eyebrow">Roshan Joy · Project 02 of 03</span>
+    <div class="p-head">
+      <h1 class="p-title" data-words>Linked<br>Lights</h1>
+      <div class="lights" aria-hidden="true">
+        <svg viewBox="4.5 4.5 15 15" style="--k:0;--c:var(--t1)"><path transform="rotate(0 12 12)" d="M8 5V19L19 12ZM10 8.64V15.36L15.27 12Z"/></svg>
+        <svg viewBox="4.5 4.5 15 15" style="--k:1;--c:var(--t2)"><path transform="rotate(270 12 12)" d="M8 5V19L19 12ZM10 8.64V15.36L15.27 12Z"/></svg>
+        <svg viewBox="4.5 4.5 15 15" style="--k:2;--c:var(--t3)"><path transform="rotate(180 12 12)" d="M8 5V19L19 12ZM10 8.64V15.36L15.27 12Z"/></svg>
+        <svg viewBox="4.5 4.5 15 15" style="--k:3;--c:var(--t4)"><path transform="rotate(90 12 12)" d="M8 5V19L19 12ZM10 8.64V15.36L15.27 12Z"/></svg>
+        <svg viewBox="4.5 4.5 15 15" style="--k:4;--c:var(--t5)"><path transform="rotate(0 12 12)" d="M8 5V19L19 12ZM10 8.64V15.36L15.27 12Z"/></svg>
+        <svg viewBox="4.5 4.5 15 15" style="--k:5;--c:var(--t6)"><path transform="rotate(270 12 12)" d="M8 5V19L19 12ZM10 8.64V15.36L15.27 12Z"/></svg>
+      </div>
+    </div>
+    <div class="p-sub">
+      <div style="display:grid;gap:18px"><p class="lede">A minimalist lights-out puzzle. Link the lights, turn them all on.</p><span class="status">Out now on the App Store and Google Play</span></div>
+      <span class="scroll-note"><b>©2026</b> [Scroll to explore]</span>
+    </div>
+  </section>
+
+  <section class="marquee" aria-label="Screenshots">
+    <div class="marquee-track">
+      <div class="phone"><img src="img/ll/01_board.jpg" alt="A puzzle board of six lights"></div>
+      <div class="phone"><img src="img/ll/02_connections.jpg" alt="The board with its links shown"></div>
+      <div class="phone"><img src="img/ll/03_levels.jpg" alt="The levels screen"></div>
+      <div class="phone"><img src="img/ll/04_level_won.jpg" alt="Level complete"></div>
+      <div class="phone"><img src="img/ll/05_three_stars.jpg" alt="Three stars earned"></div>
+      <div class="phone"><img src="img/ll/06_dark.jpg" alt="The board in dark mode"></div>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:clamp(48px,6vw,96px)">
+    <span class="chip">Overview</span>
+    <h2 class="h2" style="margin-top:22px" data-words>One rule, <span class="muted">simple to say and hard to do</span></h2>
+    <div class="over">
+      <div class="body-copy" data-reveal>
+        <p>Every light is linked to others. Tap one and the lights wired to it flip too. The goal is to turn them all on. Some links run one way, so tapping A flips B while tapping B leaves A alone. Reading the wiring is the real puzzle.</p>
+        <p>I built it on Flutter and Firebase with a web admin panel beside it, put it in front of real players, and rebuilt parts of it from what confused them. It is deliberately calm: no timers, no energy, and no ads in the middle of a puzzle.</p>
+      </div>
+      <dl class="facts" data-reveal style="--d:120ms">
+        <div><dt>Role</dt><dd>Product, design and engineering</dd></div>
+        <div><dt>Platforms</dt><dd>Android and iOS</dd></div>
+        <div><dt>Backend</dt><dd>Firebase, with a web admin panel</dd></div>
+        <div><dt>Languages</dt><dd>English, Hindi, Spanish, Portuguese, Japanese, Malayalam</dd></div>
+        <div><dt>Foundation</dt><dd>The first app built from <a href="craft.html">CRAFT</a>, my open-source Flutter template</dd></div>
+        <div><dt>Status</dt><dd>Out now on the App Store and Google Play</dd></div>
+      </dl>
+    </div>
+    <div class="p-stats">
+      <div><b><span data-count="100">100</span></b><span>hand-built levels</span></div>
+      <div><b><span data-count="300">300</span></b><span>stars to earn</span></div>
+      <div><b><span data-count="6">6</span></b><span>languages</span></div>
+      <div><b><span data-count="227">227</span></b><span>commits</span></div>
+    </div>
+  </section>
+
+  <section class="section wrap" style="padding-top:0">
+    <span class="chip">What it does</span>
+    <h2 class="h2" style="margin-top:22px" data-words>Quiet on the surface, <span class="muted">tricky underneath</span></h2>
+    <div class="feats">
+      <article class="feat" data-reveal>
+        <div class="feat-text"><span class="num">One tap, many lights</span><h3>The lights are linked</h3>
+          <p>Tapping a light never affects only that light. Every puzzle wires its lights together differently: sometimes two move, sometimes five.</p>
+          <ul class="ticks"><li>Some links run one way</li><li>Show the links on the board when you need to read them</li><li>Difficulty comes from the wiring, not the number of lights</li></ul></div>
+        <div class="feat-vis"><div class="phone"><img src="img/ll/01_board.jpg" alt="A board of six lights" loading="lazy"></div><div class="phone"><img src="img/ll/02_connections.jpg" alt="The same board with its links drawn" loading="lazy"></div></div>
+      </article>
+      <article class="feat" data-reveal>
+        <div class="feat-text"><span class="num">100 levels</span><h3>Each one a little harder</h3>
+          <p>Boards grow from a single light up to six, and every level is solvable. A six-light board with clean links can be easier than a four-light board that fights you.</p>
+          <ul class="ticks"><li>Grouped by how many lights a board has</li><li>Later groups unlock with stars</li></ul></div>
+        <div class="feat-vis"><div class="phone"><img src="img/ll/03_levels.jpg" alt="The levels screen, 4 of 100 complete" loading="lazy"></div></div>
+      </article>
+      <article class="feat" data-reveal>
+        <div class="feat-text"><span class="num">Three stars</span><h3>Solve it, then solve it better</h3>
+          <p>Finishing a level is one thing. Three stars go only to the shortest route, and most puzzles hide a solution shorter than the first one you find.</p>
+          <ul class="ticks"><li>Your best tap count is kept for every level</li><li>Hints show which lights to tap and leave the tapping to you</li><li>Hints come from a short ad or a hint pack, and a level's hint stays free after that</li></ul></div>
+        <div class="feat-vis"><div class="phone"><img src="img/ll/04_level_won.jpg" alt="Level complete, one star" loading="lazy"></div><div class="phone"><img src="img/ll/05_three_stars.jpg" alt="Level complete, three stars" loading="lazy"></div></div>
+      </article>
+      <article class="feat" data-reveal>
+        <div class="feat-text"><span class="num">Made to be calm</span><h3>Light or dark, your call</h3>
+          <p>No countdowns and no lives to wait for. The theme follows the phone unless you choose one, and the whole game plays offline.</p>
+          <ul class="ticks"><li>No account needed to play</li><li>Sign in only to keep stars, hints and purchases on a new phone</li></ul></div>
+        <div class="feat-vis"><div class="phone"><img src="img/ll/06_dark.jpg" alt="A board in dark mode" loading="lazy"></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <span class="chip" style="background:var(--panel-cell);border-color:var(--panel-line);color:var(--panel-text)">Under the hood</span>
+      <h2 class="h2" style="margin-top:22px" data-words>Small game, <span class="muted">full product</span></h2>
+      <div class="cells">
+        <div class="cell" data-reveal><span class="k">Offline first</span><h3>Plays with no connection</h3><p>Progress lives on the phone. Firebase sign-in is optional and only syncs stars, hints and purchases.</p></div>
+        <div class="cell" data-reveal style="--d:80ms"><span class="k">Admin</span><h3>A web admin panel</h3><p>A Flutter web app on the same Firebase project: daily users and retention, remote config for ads and hint costs, kill switches and app versions.</p></div>
+        <div class="cell" data-reveal style="--d:160ms"><span class="k">Money</span><h3>Hints, never paywalls</h3><p>Rewarded ads and hint packs pay for it. No ad ever appears in the middle of a puzzle.</p></div>
+        <div class="cell" data-reveal><span class="k">Players</span><h3>Tested, then rebuilt</h3><p>A round of testing with real players, and parts of the game rebuilt from what confused them.</p></div>
+        <div class="cell" data-reveal style="--d:80ms"><span class="k">Six languages</span><h3>Localised end to end</h3><p>The app and both store listings in English, Hindi, Spanish, Portuguese, Japanese and Malayalam.</p></div>
+        <div class="cell" data-reveal style="--d:160ms"><span class="k">Store assets</span><h3>Screenshots made by code</h3><p>A small Flutter tool of mine composes the store screenshots in every language, so they never go stale.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap">
+    <div class="cta">
+      <h2 class="h2" data-words>Turn them all on</h2>
+      <p>Linked Lights is free on the App Store and Google Play.</p>
+      <div class="cta-row">
+        <a class="store" href="https://play.google.com/store/apps/details?id=com.antigrav.linkedlights" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 2.8v18.4c0 .4.4.6.7.4L20.6 12.4c.3-.2.3-.6 0-.8L4.7 2.4c-.3-.2-.7 0-.7.4z"/></svg><span><small>Get it on</small>Google Play</span></a>
+        <a class="store" href="https://apps.apple.com/app/linked-lights-logic-puzzle/id6794241969" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.6s-2.5-1-2.5-3.6zM14.2 5.6c.6-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.1 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg><span><small>Download on the</small>App Store</span></a>
+        <a class="store ghost" href="https://linked-lights.web.app" target="_blank" rel="noopener"><span><small>Visit the site</small>linked-lights.web.app ↗</span></a>
+      </div>
+    </div>
+    <a class="next" href="just-tap.html"><small>Next project</small><strong>Just Tap <i aria-hidden="true">→</i></strong></a>
+  </section>
+</main>
+
+<footer class="foot" style="padding-top:clamp(48px,6vw,80px)">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><p class="body-copy" style="max-width:34ch">Apps built with care and a lot of tests, <b style="color:var(--fg)">from the first idea to the store listing</b>, and kept running after.</p><p style="margin-top:20px;font-weight:600">roshanjoyp@gmail.com</p></div>
+      <div><h4>Work</h4><ul><li><a href="morning-grids.html">Morning Grids</a></li><li><a href="linked-lights.html">Linked Lights</a></li><li><a href="just-tap.html">Just Tap</a></li><li><a href="craft.html">CRAFT</a></li><li><a href="index.html#earlier">Earlier work</a></li></ul></div>
+      <div><h4>Elsewhere</h4><ul><li><a href="https://github.com/roshanjoyp" target="_blank" rel="noopener">GitHub ↗</a></li><li><a href="https://www.toptal.com/developers/resume/roshan-joy" target="_blank" rel="noopener">Toptal ↗</a></li><li><a href="index.html">Home</a></li></ul></div>
+    </div>
+    <div class="wordmark" aria-hidden="true" data-reveal>Roshan Joy</div>
+  </div>
+  <div class="foot-bar"><div class="wrap"><span>© 2026 Roshan Joy</span><span>Kunnamkulam, Kerala, India</span></div></div>
+</footer>
+
+<script src="assets/motion.js"></script>
+</body>
+</html>
